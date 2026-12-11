@@ -4,8 +4,8 @@
 #
 set -e
 
-if [ "$1" != "10" ] && [ "$1" != "11" ]; then
-  >&2 echo "Please specify 10 or 11"
+if [ "$1" != "11" ] && [ "$1" != "12" ]; then
+  >&2 echo "Please specify 11 or 12"
   exit 1;
 fi
 
