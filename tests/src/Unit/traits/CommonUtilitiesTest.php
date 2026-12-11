@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\closest_zip_code\Unit\traits;
 
-use Drupal\closest_zip_code\traits\CommonUtilities;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\closest_zip_code\traits\CommonUtilities;
 
 /**
  *
@@ -18,6 +19,7 @@ class DummyClassUsesCommonUtilities {
  *
  * @group closest_zip_code
  */
+#[Group('closest_zip_code')]
 class CommonUtilitiesTest extends TestCase {
 
   /**

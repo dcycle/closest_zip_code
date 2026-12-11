@@ -10,7 +10,7 @@
  * Used by the PHPUnit test runner and referenced in ./phpunit.xml.
  */
 
-spl_autoload_register(function ($class) {
+spl_autoload_register(function ($class): void {
   $custom_code = [
     'closest_zip_code' => '.',
   ];
