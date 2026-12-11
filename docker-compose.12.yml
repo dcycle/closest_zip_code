@@ -8,4 +8,4 @@ services:
       dockerfile: Dockerfile-nginx-12
 
   drupal:
-    image: dcycle/drupal:12.0.0-rc1-fpm-alpine
+    image: dcycle/drupal:12
