@@ -1,7 +1,7 @@
 Closest Zip Code
 =====
 
-[![CircleCI](https://circleci.com/gh/dcycle/closest_zip_code.svg?style=svg)](https://circleci.com/gh/dcycle/closest_zip_code)
+[![GitHub Actions](https://github.com/dcycle/closest_zip_code/actions/workflows/config.yml/badge.svg)](../../actions/workflows/config.yml)
 
 A Drupal module which allows you get a closest zip code to another zip code. An API is provided, but no user interface.
 
