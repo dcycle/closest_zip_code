@@ -92,17 +92,18 @@ class App {
    * @throws \Exception
    */
   public function sortByDistance(array $locations) : array {
-    if (!uasort($locations, function ($a, $b) {
+    uasort($locations, function ($a, $b) {
       if (!isset($a['km']) || !isset($b['km'])) {
         throw new \Exception('::sortByDistance(): all items in the array need to have a "km" key.');
       }
+
       if ($a['km'] == $b['km']) {
         return 0;
       }
+
       return ($a['km'] < $b['km']) ? -1 : 1;
-    })) {
-      throw new \Exception('uasort() returned FALSE.');
-    }
+    });
+
     return $locations;
   }
 
