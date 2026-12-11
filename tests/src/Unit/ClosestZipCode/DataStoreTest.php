@@ -34,6 +34,11 @@ class DataStoreTest extends TestCase {
   #[DataProvider('providerLine')]
   public function testLine(string $message, string $input, string $exception, array $expected) {
     $object = $this->getMockBuilder(DataStore::class)
+      // NULL = no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([
+        'lines',
+        't',
+      ])
       ->disableOriginalConstructor()
       ->getMock();
 

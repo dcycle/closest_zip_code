@@ -76,6 +76,12 @@ class AppTest extends TestCase {
   #[DataProvider('providerClosestZipCode')]
   public function testClosestZipCode(string $message, string $my_zip, array $all_zips, array $expected) {
     $object = $this->getMockBuilder(App::class)
+      // NULL = no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([
+        'dataStore',
+        'location',
+        'microtime',
+      ])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -155,6 +161,8 @@ class AppTest extends TestCase {
   #[DataProvider('providerSortByDistance')]
   public function testSortByDistance(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(App::class)
+      // NULL = no methods are mocked; otherwise list the methods here.
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
