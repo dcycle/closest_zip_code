@@ -2,8 +2,9 @@
 
 namespace Drupal\Tests\closest_zip_code\Unit\traits;
 
-use Drupal\closest_zip_code\traits\Singleton;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\closest_zip_code\traits\Singleton;
 
 /**
  *
@@ -18,6 +19,7 @@ class DummyClassUsesSingleton {
  *
  * @group closest_zip_code
  */
+#[Group('closest_zip_code')]
 class SingletonTest extends TestCase {
 
   /**
