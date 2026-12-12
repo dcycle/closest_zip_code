@@ -2,14 +2,17 @@
 
 namespace Drupal\Tests\closest_zip_code\Unit\ClosestZipCode;
 
-use Drupal\closest_zip_code\ClosestZipCode\DataStore;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
+use Drupal\closest_zip_code\ClosestZipCode\DataStore;
 
 /**
  * Test DataStore.
  *
  * @group closest_zip_code
  */
+#[Group('closest_zip_code')]
 class DataStoreTest extends TestCase {
 
   /**
@@ -28,10 +31,11 @@ class DataStoreTest extends TestCase {
    * @cover ::line
    * @dataProvider providerLine
    */
+  #[DataProvider('providerLine')]
   public function testLine(string $message, string $input, string $exception, array $expected) {
     $object = $this->getMockBuilder(DataStore::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      ->onlyMethods([
         'lines',
         't',
       ])
@@ -49,9 +53,9 @@ class DataStoreTest extends TestCase {
       ]);
 
     $object->method('t')
-      ->will($this->returnCallback(function ($s, $a = []) {
+      ->willReturnCallback(function ($s, $a = []) {
         return serialize([$s, $a]);
-      }));
+      });
 
     if ($exception) {
       $this->expectException($exception);
@@ -71,7 +75,7 @@ class DataStoreTest extends TestCase {
   /**
    * Provider for testLine().
    */
-  public function providerLine() {
+  public static function providerLine() {
     return [
       [
         'message' => 'Existing',

@@ -2,16 +2,19 @@
 
 namespace Drupal\Tests\closest_zip_code\Unit\ClosestZipCode;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\TestCase;
 use Drupal\closest_zip_code\ClosestZipCode\App;
 use Drupal\closest_zip_code\ClosestZipCode\DataStore;
 use Drupal\closest_zip_code\ClosestZipCode\Location;
-use PHPUnit\Framework\TestCase;
 
 /**
  * Test App.
  *
  * @group closest_zip_code
  */
+#[Group('closest_zip_code')]
 class AppTest extends TestCase {
 
   /**
@@ -70,10 +73,11 @@ class AppTest extends TestCase {
    * @cover ::closestZipCode
    * @dataProvider providerClosestZipCode
    */
+  #[DataProvider('providerClosestZipCode')]
   public function testClosestZipCode(string $message, string $my_zip, array $all_zips, array $expected) {
     $object = $this->getMockBuilder(App::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods([
+      ->onlyMethods([
         'dataStore',
         'location',
         'microtime',
@@ -92,7 +96,7 @@ class AppTest extends TestCase {
       });
 
     $object->method('location')
-      ->will($this->returnCallback([$this, 'callbackLocation']));
+      ->willReturnCallback([$this, 'callbackLocation']);
 
     $object->method('microtime')
       ->willReturn(0);
@@ -110,7 +114,7 @@ class AppTest extends TestCase {
   /**
    * Provider for testClosestZipCode().
    */
-  public function providerClosestZipCode() {
+  public static function providerClosestZipCode() {
     return [
       [
         'message' => 'basic test',
@@ -154,10 +158,11 @@ class AppTest extends TestCase {
    * @cover ::sortByDistance
    * @dataProvider providerSortByDistance
    */
+  #[DataProvider('providerSortByDistance')]
   public function testSortByDistance(string $message, array $input, array $expected) {
     $object = $this->getMockBuilder(App::class)
       // NULL = no methods are mocked; otherwise list the methods here.
-      ->setMethods(NULL)
+      ->onlyMethods([])
       ->disableOriginalConstructor()
       ->getMock();
 
@@ -168,7 +173,7 @@ class AppTest extends TestCase {
   /**
    * Provider for testSortByDistance().
    */
-  public function providerSortByDistance() {
+  public static function providerSortByDistance() {
     return [
       [
         'message' => 'Items are sorted',
